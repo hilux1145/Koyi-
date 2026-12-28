@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koyi: Hausa da Turanci</title>
+<meta name="claude:search" content="A Hausa and English learning app prototype. Learners search words, read sentences, grammar and daily conversations, tap to hear audio, look up answers and take a quiz. Mobile layout with indigo colours.">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0fa;--card:#fff;--ink:#141a45;--mute:#575f8c;--indigo:#27338f;--on:#fff;--gold:#f0b429;--line:#d5d9ee;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1030;--card:#191e4a;--ink:#eef0fb;--mute:#aeb5e0;--indigo:#97a3ff;--on:#0d1030;--line:#2d3470;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1030;--card:#191e4a;--ink:#eef0fb;--mute:#aeb5e0;--indigo:#97a3ff;--on:#0d1030;--line:#2d3470;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:0 16px 100px}
+header{background:var(--indigo);color:var(--on);margin:0 -16px 16px;padding:18px 20px;border-radius:0 0 30px 30px;border-bottom:6px solid var(--gold)}
+h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:110px;border:0;font-size:.75rem;padding:8px 2px}
+button,input{font:inherit;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px}
+button[aria-pressed=true]{background:var(--indigo);color:var(--on)}
+button:disabled{opacity:.45}
+input{width:100%;margin-bottom:10px}
+.step{display:block;width:76%;margin:0 0 14px;padding:16px;text-align:left;border:2px solid var(--indigo);border-bottom-width:7px;border-radius:24px;font-weight:700}
+.step:nth-child(even){margin-left:24%}
+.step.done{border-color:var(--gold)}
+.flash{width:100%;min-height:210px;font-size:2rem;font-weight:700;border-radius:28px;border-bottom:8px solid var(--gold);margin-bottom:12px}
+.wide{display:block;width:100%;margin:8px 0;padding:14px;text-align:left}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px;margin-bottom:8px}
+.row span{display:block;color:var(--mute)}
+#msg{color:var(--mute)}
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#27338f">
+<link rel="icon" href="icon-192.png">
+</head>
+<body><main><header id="head"></header><p id="msg" role="status"></p><div id="view"></div></main><nav id="nav"></nav>
+<script>
+const words=[["ruwa","water"],["abinci","food"],["gida","house"],["kasuwa","market"],["makaranta","school"],["littafi","book"],["uwa","mother"],["uba","father"],["yaro","boy"],["yarinya","girl"],["aboki","friend"],["aiki","work"],["kuɗi","money"],["mota","car"],["hanya","road"],["rana","sun"],["wata","moon"],["ɗaya","one"],["biyu","two"],["uku","three"],["gari","town"],["ƙasa","country"],["daji","forest"],["kogi","river"],["dutse","stone"],["itace","tree"],["fure","flower"],["ruwan sama","rain"],["iska","wind"],["wuta","fire"],["sama","sky"],["tauraro","star"],["kare","dog"],["kyanwa","cat"],["saniya","cow"],["akuya","goat"],["tunkiya","sheep"],["doki","horse"],["jaki","donkey"],["kaza","hen"],["kifi","fish"],["tsuntsu","bird"],["maciji","snake"],["zaki","lion"],["giwa","elephant"],["raƙumi","camel"],["shinkafa","rice"],["wake","beans"],["masara","maize"],["nama","meat"],["madara","milk"],["ƙwai","egg"],["gishiri","salt"],["mai","oil"],["burodi","bread"],["ayaba","banana"],["lemo","orange"],["albasa","onion"],["tumatir","tomato"],["barkono","pepper"],["kai","head"],["ido","eye"],["kunne","ear"],["hanci","nose"],["baki","mouth"],["haƙori","tooth"],["harshe","tongue"],["hannu","hand"],["ƙafa","leg"],["zuciya","heart"],["ciki","stomach"],["miji","husband"],["mata","wife"],["kaka","grandparent"],["malami","teacher"],["ɗalibi","student"],["likita","doctor"],["manomi","farmer"],["direba","driver"],["sarki","king"],["ƙofa","door"],["taga","window"],["kujera","chair"],["tebur","table"],["gado","bed"],["riga","shirt"],["wando","trousers"],["takalmi","shoe"],["hula","cap"],["asibiti","hospital"],["masallaci","mosque"],["coci","church"],["jirgin sama","aeroplane"],["keke","bicycle"],["babur","motorcycle"],["safe","morning"],["yamma","evening"],["dare","night"],["yau","today"],["gobe","tomorrow"],["jiya","yesterday"],["shekara","year"],["mako","week"],["huɗu","four"],["biyar","five"],["shida","six"],["bakwai","seven"],["takwas","eight"],["tara","nine"],["goma","ten"],["fari","white"],["baƙi","black"],["ja","red"],["kore","green"],["babba","big"],["ƙarami","small"],["sabo","new"],["tsoho","old"],["zafi","heat"],["sanyi","cold"]];
+const sent=[["Ina son ruwa.","I want water."],["Ina zuwa makaranta.","I am going to school."],["Menene sunanka?","What is your name?"],["Nawa ne wannan?","How much is this?"],["Ban gane ba.","I do not understand."],["Ina karanta littafi.","I am reading a book."],["Ina jin yunwa.","I am hungry."],["Ina jin ƙishirwa.","I am thirsty."],["Don Allah ka taimake ni.","Please help me."],["Ina kasuwa take?","Where is the market?"],["Ba ni da kuɗi.","I do not have money."],["Zan dawo gobe.","I will come back tomorrow."]];
+const conv=[["Ina kwana?","Good morning."],["Lafiya lau. Yaya gida?","I am fine. How is your family?"],["Suna lafiya, na gode.","They are fine, thank you."],["Nawa ne shinkafar nan?","How much is this rice?"],["Ka rage mini kaɗan.","Please reduce the price a little."],["Sai an jima.","See you later."],["Me yake damunka?","What is troubling you?"],["Kaina yana ciwo.","I have a headache."],["Yaushe ka fara jin ciwon?","When did the pain start?"],["Tun jiya.","Since yesterday."],["Ina za ka je?","Where are you going?"],["Zan je tashar mota.","I am going to the motor park."]];
+const gram=[["Present simple","Don abin da ake yi kullum. He, she, it suna ƙara -s: She goes to school.","She goes to school."],["Present continuous","Don abin da ake yi yanzu: am / is / are + verb-ing.","I am eating."],["Past simple","Don abin da ya riga ya faru: go → went, eat → ate.","We went to the market."],["Future","Don abin da zai faru: will + verb.","I will come tomorrow."],["A da an","Ana amfani da “an” kafin sautin wasali.","an egg, a book"],["Pronouns","I = ni, you = kai / ke, he = shi, she = ita, we = mu, they = su.","They are students."],["Plurals","Yawanci ana ƙara -s: book → books. Wasu suna canzawa: child → children.","two children"],["Questions","Ana fara tambaya da do / does / did: Do you speak Hausa?","Do you speak Hausa?"]];
+
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el("button",text,cls);b.onclick=fn;return b}
+const say=t=>$("msg").textContent=t;
+function speak(text,lang){const s=window.speechSynthesis;if(!s)return say("Wayarka ba ta goyon bayan murya.");
+const v=s.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));if(lang==="ha"&&!v)return say("Babu muryar Hausa a wayar nan tukuna.");
+const u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang:"en-US";if(v)u.voice=v;s.cancel();s.speak(u)}
+let st={done:[],xp:0};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("koyi")))}catch(e){}
+const save=()=>{try{localStorage.setItem("koyi",JSON.stringify(st))}catch(e){}};
+const lessons=[];for(let i=0;i<words.length;i+=10)lessons.push(words.slice(i,i+10));
+function header(){const h=$("head"),bar=el("div",undefined,"bar"),f=el("i");f.style.width=(st.done.length/lessons.length*100)+"%";bar.append(f);
+h.replaceChildren(el("h1","Koyi Hausa da English"),el("p","⭐ "+st.xp+" maki. Ka gama darasi "+st.done.length+" cikin "+lessons.length),bar)}
+const view=()=>{say("");scrollTo(0,0);header();const v=$("view");v.replaceChildren();return v};
+function path(){const v=view();lessons.forEach((l,i)=>{const done=st.done.includes(i);const b=btn((done?"✅ ":"")+"Darasi "+(i+1)+": "+l[0][0]+", "+l[1][0]+"…",()=>cards(i,0),"step"+(done?" done":""));b.disabled=i>0&&!st.done.includes(i-1)&&!done;v.append(b)})}
+function cards(i,n){const v=view(),w=lessons[i][n];let flip=0;
+const c=btn(w[0],()=>{flip^=1;c.textContent=w[flip]},"flash");
+v.append(el("p","Kati "+(n+1)+" cikin "+lessons[i].length+". Taɓa katin don ganin fassara."),c,btn("🔊 Saurari English",()=>speak(w[1],"en"),"wide"),
+btn(n+1<lessons[i].length?"Na gaba":"Fara jarrabawa",()=>n+1<lessons[i].length?cards(i,n+1):quiz(i,0,0),"wide"))}
+function quiz(i,n,score){const v=view(),l=lessons[i];
+if(n>=l.length){const pass=score>=l.length*.7;if(pass&&!st.done.includes(i)){st.done.push(i);st.xp+=score*10;save();header()}
+v.append(el("h2","Ka ci "+score+" cikin "+l.length),el("p",pass?"Madalla! Ka buɗe darasi na gaba.":"Kana buƙatar 70%. Sake maimaitawa."),btn(pass?"Koma darussa":"Sake darasin",()=>pass?path():cards(i,0),"wide"));return}
+const a=l[n],others=words.filter(w=>w[1]!==a[1]).sort(()=>Math.random()-.5).slice(0,3);let done=false;
+v.append(el("h2",`Menene “${a[0]}” da Turanci?`));
+[a,...others].sort(()=>Math.random()-.5).forEach(o=>v.append(btn(o[1],()=>{if(done)return;done=true;const ok=o===a;say(ok?"Daidai!":"A’a. Amsar ita ce: "+a[1]);v.append(btn("Na gaba",()=>quiz(i,n+1,score+ok),"wide"))},"wide")))}
+function row(ha,en){const r=el("div",undefined,"row"),t=el("div");t.append(el("strong",ha),el("span",en));r.append(t,btn("🔊",()=>speak(en,"en")));return r}
+function list(data){const v=view(),i=el("input"),out=el("div");i.placeholder="Bincika Hausa ko English";i.setAttribute("aria-label",i.placeholder);
+const draw=()=>{const q=i.value.toLowerCase();out.replaceChildren(...data.filter(d=>(d[0]+" "+d[1]).toLowerCase().includes(q)).map(d=>row(d[0],d[1])));if(!out.children.length)out.append(el("p","Ba a samu ba tukuna."))};i.oninput=draw;draw();v.append(i,out)}
+function grammar(){const v=view();gram.forEach(g=>{const d=el("details",undefined,"row");d.style.display="block";d.append(el("summary",g[0]),el("p",g[1]),btn("🔊 "+g[2],()=>speak(g[2],"en")));v.append(d)})}
+const pages=[["Darussa",path],["Ƙamus",()=>list(words)],["Jimloli",()=>list(sent)],["Hira",()=>list(conv)],["Grammar",grammar]];
+pages.forEach(([name,fn])=>{const b=btn(name,()=>{[...$("nav").children].forEach(x=>x.setAttribute("aria-pressed",x===b));fn()});$("nav").append(b)});
+$("nav").firstChild.click();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
